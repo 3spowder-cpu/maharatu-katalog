@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Produk | Maharatu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background-color: #fdf2f4; padding: 40px 0; font-family: 'Poppins', sans-serif; }
+        .edit-card { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .current-photos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .photo-item { position: relative; width: 100px; height: 100px; }
+        .photo-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; border: 2px solid #eee; }
+        .btn-delete-photo { 
+            position: absolute; top: -5px; right: -5px; 
+            background: #dc3545; color: white; border: none; 
+            border-radius: 50%; width: 22px; height: 22px; 
+            font-size: 12px; line-height: 1; cursor: pointer;
+            text-decoration: none; display: flex; align-items: center; justify-content: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="edit-card">
+                <h4 class="mb-4">Edit Produk: {{ p.sku }}</h4>
+                <form action="{{ url_for('update_produk', id=p.id) }}" method="POST" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label class="form-label">Nama Produk</label>
+                            <input type="text" name="nama_produk" class="form-control" value="{{ p.nama }}" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Kategori</label>
+                            <input type="text" name="kategori" class="form-control" value="{{ p.kategori }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Harga TikTok</label>
+                            <input type="number" name="harga_tiktok" class="form-control" value="{{ p.harga_tiktok }}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Harga Shopee</label>
+                            <input type="number" name="harga_shopee" class="form-control" value="{{ p.harga_shopee }}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Harga Pelunasan</label>
+                            <input type="number" name="harga_pelunasan" class="form-control" value="{{ p.harga_pelunasan }}" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Stok</label>
+                        <input type="number" name="stok" class="form-control" value="{{ p.stok }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Foto Produk Saat Ini</label>
+                        <div class="current-photos">
+                            {% for foto in p.fotos %}
+                            <div class="photo-item">
+                                <img src="{{ url_for('static', filename='uploads/' + foto.nama_foto) }}">
+                                <a href="{{ url_for('hapus_foto', foto_id=foto.id) }}" class="btn-delete-photo" onclick="return confirm('Hapus foto ini?')">
+                                    <i class="bi bi-x"></i>
+                                </a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <label class="form-label mt-3">Tambah Foto Baru</label>
+                        <input type="file" name="fotos" class="form-control" accept="image/*" multiple>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Deskripsi</label>
+                        <textarea name="deskripsi" class="form-control" rows="4">{{ p.deskripsi }}</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="/admin-manage" class="btn btn-secondary rounded-pill px-4">Batal</a>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

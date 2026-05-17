@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maharatu Collection | Welcome</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pink-smooth: #fdf2f4;
+            --pink-accent: #f0a3b6;
+            --text-dark: #5d4146;
+        }
+
+        body {
+            background-color: var(--pink-smooth);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .circle-deco {
+            position: absolute;
+            z-index: -1;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            filter: blur(50px);
+            opacity: 0.6;
+        }
+
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-img {
+            max-width: 250px;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 576px) {
+            .logo-img { max-width: 150px; }
+            h1 { font-size: 1.8rem !important; }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        /* Perbaikan desain tagline sesuai permintaan kamu */
+        .tagline-style {
+            letter-spacing: 3px; /* Menambah jarak huruf agar elegan */
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .card-choice {
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(230, 180, 190, 0.2);
+            height: 100%;
+        }
+
+        .card-choice:hover {
+            transform: scale(1.05);
+            background: white;
+            box-shadow: 0 15px 35px rgba(230, 180, 190, 0.4);
+        }
+
+        .btn-custom {
+            border-radius: 50px;
+            padding: 12px 35px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-customer {
+            color: var(--pink-accent);
+            border: 2px solid var(--pink-accent);
+        }
+
+        .btn-customer:hover {
+            background-color: var(--pink-accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-admin {
+            color: var(--pink-accent);
+            border: 2px solid var(--pink-accent);
+        }
+
+        .btn-admin:hover {
+            background-color: var(--pink-accent);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="circle-deco" style="width: 300px; height: 300px; top: -100px; left: -100px;"></div>
+    <div class="circle-deco" style="width: 400px; height: 400px; bottom: -150px; right: -150px;"></div>
+
+    <div class="container hero-section">
+        <div class="row justify-content-center fade-in">
+            <div class="col-12 mb-4">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo Maharatu" class="logo-img">
+                <h1>MAHARATU COLLECTION</h1>
+                <p class="text-muted tagline-style"><i>GAMURAH TAPI PREMIUM</i></p>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <div class="card card-choice p-4">
+                            <h4 class="mb-3">UNTUK CUSTOMER</h4>
+                            <p class="small text-muted mb-4">Lihat koleksi terbaru kami.</p>
+                            <a href="/katalog" class="btn-custom btn-customer">klik Untuk Melihat Katalog</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card card-choice p-4">
+                            <h4 class="mb-3">UNTUK ADMIN</h4>
+                            <p class="small text-muted mb-4">Masuk untuk mengelola stok dan produk.</p>
+                            <a href="/login-admin" class="btn-custom btn-admin">Klik Untuk Tambah Katalog </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-12 mt-5">
+                <p class="small text-muted">&copy; 2026 Maharatu Collection. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

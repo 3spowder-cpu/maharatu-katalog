@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog | Maharatu Collection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-smooth: #fdf2f4;
+            --pink-accent: #f0a3b6;
+            --text-dark: #5d4146;
+        }
+
+        body { 
+            background-color: var(--pink-smooth); 
+            color: var(--text-dark); 
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .nav-maharatu { 
+            background-color: white; 
+            padding: 10px 20px; 
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05); 
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .nav-logo {
+            max-height: 50px;
+            width: auto;
+            margin-right: 15px;
+        }
+
+        .nav-title {
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 0;
+            font-size: 1.2rem;
+        }
+
+        /* --- HEADER LINKS --- */
+        .header-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 10px 5px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .header-link-item {
+            flex: 0 0 auto;
+            text-align: center;
+            width: 90px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-img-wrapper {
+            width: 65px;
+            height: 65px;
+            border-radius: 20px;
+            background: white;
+            padding: 2px;
+            border: 2px solid var(--pink-accent);
+            margin: 0 auto 8px;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(240, 163, 182, 0.2);
+        }
+
+        .header-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 17px;
+        }
+
+        .header-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: pre-line;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        /* --- PRODUCT CARD --- */
+        .product-card {
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            height: 100%;
+            position: relative;
+            background: white;
+            overflow: hidden;
+        }
+
+        .img-container {
+            height: 280px;
+            overflow: hidden;
+        }
+        
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- CAROUSEL & ZOOM --- */
+        .modal-img-carousel {
+            width: 100%;
+            height: 450px;
+            object-fit: contain;
+            background-color: #fcfcfc;
+            cursor: zoom-in;
+        }
+
+        .medium-zoom-overlay { z-index: 9998 !important; }
+        .medium-zoom-image--opened { z-index: 9999 !important; }
+
+        .modal-content { border-radius: 25px; border: none; overflow: hidden; }
+        
+        .price-badge-container {
+            background: #fff9fa;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ffe4e9;
+        }
+
+        .detail-row { 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 8px 0; 
+            border-bottom: 1px dashed #eee; 
+            font-size: 0.9rem;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128c7e;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .is-sold-out { 
+            filter: grayscale(1); 
+            opacity: 0.7; 
+            cursor: default !important;
+        }
+
+        .sold-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            background-color: rgba(220, 53, 69, 0.9);
+            color: white;
+            padding: 5px 20px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            border: 3px solid white;
+            z-index: 10;
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        /* --- STYLE MODAL TESTIMONI (MOBILE FRIENDLY) --- */
+        #modalTestimoni .modal-dialog {
+            max-width: 450px;
+            margin: 1.75rem auto;
+            padding: 0 20px; /* Jarak aman di layar HP */
+        }
+
+        #modalTestimoni .modal-content {
+            background: white;
+            border: 3px solid var(--pink-accent);
+            padding: 15px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        #testi-title-popup {
+            font-weight: 700;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            border-bottom: 2px solid var(--pink-smooth);
+            padding-bottom: 8px;
+            padding-right: 60px; /* Biar judul gak tabrakan ama tombol Close */
+            padding-left: 10px;
+        }
+
+        /* Tombol Close Modern dengan Teks */
+        #modalTestimoni .btn-close-testi {
+            position: absolute;
+            top: 12px; 
+            right: 15px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 50px;
+            padding: 3px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ff4d4d;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            z-index: 1060;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        
+        #modalTestimoni .btn-close-testi:hover {
+            background: #fff5f5;
+            color: red;
+        }
+
+        .img-testi-popup {
+            border-radius: 15px;
+            width: 100%;
+            height: auto;
+            max-height: 65vh; /* Ukuran fleksibel buat berbagai layar HP */
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            background-color: #fafafa;
+        }
+
+        #carouselTesti .carousel-control-prev-icon,
+        #carouselTesti .carousel-control-next-icon {
+            background-color: rgba(0,0,0,0.2);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            background-size: 60%;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-maharatu sticky-top">
+        <a href="/" class="nav-brand-container">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="nav-logo">
+            <h4 class="nav-title">MAHARATU COLLECTION</h4>
+        </a>
+        <div class="d-flex align-items-center gap-2">
+            {% if session.get('admin_logged_in') %}
+            <a href="/admin-choice" class="btn-admin shadow-sm" style="background-color: var(--text-dark); color: white; border-radius: 50px; font-size: 0.8rem; padding: 8px 20px; text-decoration: none;">⚙️ Admin</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% if testis %}
+    <div class="modal fade" id="modalTestimoni" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"> 
+            <div class="modal-content position-relative">
+                <button type="button" class="btn-close-testi" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="bi bi-x-circle-fill"></i> Close
+                </button>
+                
+                <div id="testi-title-popup">Real Testimoni</div>
+
+                <div id="carouselTesti" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+                    <div class="carousel-inner">
+                        {% for t in testis %}
+                        <div class="carousel-item {% if loop.first %}active{% endif %}" data-judul="{{ t.judul or 'Testimoni Pembeli' }}">
+                            <img src="{{ url_for('static', filename='uploads/' + t.gambar) }}" class="img-testi-popup" alt="Testimoni">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% if testis|length > 1 %}
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselTesti" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselTesti" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="container mt-4">
+        <div class="header-container mb-4">
+            {% for h in headers %}
+                {% if h.tipe_aksi == 'link' %}
+                <a href="{{ h.isi_konten }}" target="_blank" class="header-link-item">
+                    <div class="header-img-wrapper">
+                        <img src="{{ url_for('static', filename='uploads/' + h.gambar) }}" alt="{{ h.judul }}">
+                    </div>
+                    <p class="header-title">{{ h.judul }}</p>
+                </a>
+                {% else %}
+                <div class="header-link-item" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#headerModal{{ h.id }}">
+                    <div class="header-img-wrapper">
+                        <img src="{{ url_for('static', filename='uploads/' + h.gambar) }}" alt="{{ h.judul }}">
+                    </div>
+                    <p class="header-title">{{ h.judul }}</p> 
+                </div>
+
+                <div class="modal fade" id="headerModal{{ h.id }}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content text-center p-4">
+                            <h6 class="fw-bold mb-3">Informasi {{ h.judul }}</h6>
+                            <div class="p-3 bg-light rounded-4 mb-3">
+                                <h5 class="mb-0 text-dark" style="white-space: pre-line;">{{ h.isi_konten }}</h5>
+                            </div>
+                            <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Tutup</button>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="text-center mb-5">
+            <h2 style="font-weight: 700;">Our Collection</h2>
+            <p class="text-muted small">Inspirasi gaya muslimah modern dan elegan</p>
+        </div>
+
+        <div class="row g-3 mb-5">
+            {% for p in produk %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card product-card shadow-sm rounded-4 {% if p.stok <= 0 %}is-sold-out{% endif %}" 
+                     {% if p.stok > 0 %} data-bs-toggle="modal" data-bs-target="#modal{{ p.id }}" {% endif %}>
+                    
+                    {% if p.stok <= 0 %}
+                    <div class="sold-label">STOK HABIS</div>
+                    {% endif %}
+
+                    <div class="img-container">
+                        {% if p.fotos %}
+                        <img src="{{ url_for('static', filename='uploads/' + p.fotos[0].nama_foto) }}" alt="{{ p.nama }}">
+                        {% endif %}
+                    </div>
+                    <div class="card-body p-3">
+                        <p class="mb-1 text-uppercase text-muted" style="font-size: 0.65rem; letter-spacing: 1px;">{{ p.kategori }}</p>
+                        <h6 class="card-title mb-2 text-truncate" style="font-weight: 600; font-size: 0.9rem;">{{ p.nama }}</h6>
+                        <p class="fw-bold mb-0" style="color: var(--pink-accent);">Rp {{ "{:,}".format(p.harga_tiktok) }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="modal{{ p.id }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-body p-0">
+                            <div class="row g-0">
+                                <div class="col-md-6 text-center bg-light">
+                                    <div id="carousel{{ p.id }}" class="carousel slide" data-bs-ride="false">
+                                        <div class="carousel-inner">
+                                            {% for foto in p.fotos %}
+                                            <div class="carousel-item {% if loop.first %}active{% endif %}">
+                                                <img src="{{ url_for('static', filename='uploads/' + foto.nama_foto) }}" class="modal-img-carousel zoom-me">
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+                                        {% if p.fotos|length > 1 %}
+                                        <button class="carousel-control-prev" type="button" data-bs-target="#carousel{{ p.id }}" data-bs-slide="prev">
+                                            <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                                        </button>
+                                        <button class="carousel-control-next" type="button" data-bs-target="#carousel{{ p.id }}" data-bs-slide="next">
+                                            <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                    <p class="small text-muted py-2 mb-0"><i class="bi bi-arrow-left-right"></i> Geser foto | Klik untuk zoom</p>
+                                </div>
+                                <div class="col-md-6 p-4">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <h4 class="fw-bold mb-0">{{ p.nama }}</h4>
+                                            <small class="text-muted">Kode: <strong>{{ p.sku }}</strong></small>
+                                        </div>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+
+                                    <div class="price-badge-container">
+                                        <div class="detail-row">
+                                            <span><i class="bi bi-tiktok text-danger me-2"></i>Harga TikTok</span>
+                                            <span class="fw-bold">Rp {{ "{:,}".format(p.harga_tiktok) }}</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <span><i class="bi bi-bag-heart text-warning me-2"></i>Harga Shopee</span>
+                                            <span class="fw-bold">Rp {{ "{:,}".format(p.harga_shopee) }}</span>
+                                        </div>
+                                        <div class="detail-row border-0">
+                                            <span><i class="bi bi-credit-card text-primary me-2"></i>Sisa 20k Shopee</span>
+                                            <span class="fw-bold">Rp {{ "{:,}".format(p.harga_pelunasan) }}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <h6 class="fw-bold small text-uppercase">Deskripsi:</h6>
+                                        <p class="small text-muted" style="white-space: pre-line;">{{ p.deskripsi or 'Tidak ada deskripsi.' }}</p>
+                                        <div class="detail-row border-0">
+                                            <span class="text-muted">Status</span>
+                                            <span class="fw-bold text-success">{{ p.stok }} Pcs Ready</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <a href="https://wa.me/6281313886905?text=Halo%20Admin%20Maharatu%2C%20saya%20mau%20order%3A%0A%0ANama%20%3A%20{{ p.nama }}%0AKode%20%3A%20{{ p.sku }}" 
+                                       target="_blank" class="btn btn-whatsapp w-100 py-3 shadow-sm">
+                                        <i class="bi bi-whatsapp me-2"></i>Konfirmasi Order
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer class="py-4 text-center border-top bg-white mt-5">
+        <p class="small text-muted mb-0">&copy; 2026 Maharatu Collection.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom/dist/medium-zoom.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        window.onload = function() {
+            const modalElement = document.getElementById('modalTestimoni');
+            if(modalElement) {
+                setTimeout(() => {
+                    const myModal = new bootstrap.Modal(modalElement);
+                    myModal.show();
+                }, 500);
+
+                const carouselTesti = document.getElementById('carouselTesti');
+                const titleElement = document.getElementById('testi-title-popup');
+
+                carouselTesti.addEventListener('slide.bs.carousel', function (e) {
+                    const nextJudul = e.relatedTarget.getAttribute('data-judul');
+                    titleElement.innerText = nextJudul;
+                });
+                
+                const activeSlide = carouselTesti.querySelector('.carousel-item.active');
+                if(activeSlide) {
+                    titleElement.innerText = activeSlide.getAttribute('data-judul');
+                }
+            }
+        };
+
+        const zoom = mediumZoom('.zoom-me', {
+            margin: 24,
+            background: 'rgba(0,0,0,0.9)',
+            scrollOffset: 0,
+        });
+
+        zoom.on('open', event => { document.body.style.overflow = 'hidden'; });
+        zoom.on('close', event => { document.body.style.overflow = ''; });
+    </script>
+</body>
+</html>

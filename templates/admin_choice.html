@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Menu | Maharatu Collection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-smooth: #fdf2f4;
+            --pink-accent: #f0a3b6;
+            --text-dark: #5d4146;
+        }
+
+        body { 
+            background-color: var(--pink-smooth); 
+            font-family: 'Poppins', sans-serif; 
+            color: var(--text-dark);
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .logo-admin {
+            max-width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .choice-card { 
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none; 
+            border-radius: 25px; 
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 10px 30px rgba(230, 180, 190, 0.2);
+            height: 100%;
+        }
+
+        .choice-card:hover { 
+            transform: translateY(-10px); 
+            background: white;
+            box-shadow: 0 15px 35px rgba(230, 180, 190, 0.4);
+            color: var(--pink-accent);
+        }
+
+        .icon-box { 
+            font-size: 3rem; 
+            margin-bottom: 15px; 
+            display: block;
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container text-center">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo Maharatu" class="logo-admin">
+        <h3 class="mb-5">Selamat Datang, Admin</h3>
+        
+        <div class="row justify-content-center g-4">
+            <div class="col-md-3 col-sm-6">
+                <a href="/katalog" class="card choice-card p-4">
+                    <span class="icon-box">✨</span>
+                    <h5 class="fw-bold">LIHAT DASHBOARD</h5>
+                    <p class="small text-muted">Lihat tampilan katalog produk dari sisi customer.</p>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a href="/admin-header" class="card choice-card p-4">
+                    <span class="icon-box">📱</span>
+                    <h5 class="fw-bold">KELOLA HEADER</h5>
+                    <p class="small text-muted">Atur Banner, Link Sosmed, dan Info Rekening.</p>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a href="/admin-manage" class="card choice-card p-4">
+                    <span class="icon-box">🛠️</span>
+                    <h5 class="fw-bold">KELOLA KATALOG</h5>
+                    <p class="small text-muted">Tambah, edit, atau hapus produk di etalase.</p>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a href="{{ url_for('admin_testimoni') }}" class="card choice-card p-4">
+                    <span class="icon-box">💌</span>
+                    <h5 class="fw-bold">KELOLA TESTIMONI</h5>
+                    <p class="small text-muted">Upload foto testimoni untuk pop-up iklan katalog.</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <a href="/logout-admin" class="text-muted small text-decoration-none">← Keluar dari Sesi Admin</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Header | Maharatu Collection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-smooth: #fdf2f4;
+            --pink-accent: #f0a3b6;
+            --text-dark: #5d4146;
+        }
+
+        body { 
+            background-color: var(--pink-smooth); 
+            font-family: 'Poppins', sans-serif; 
+            color: var(--text-dark);
+            padding: 40px 0;
+        }
+
+        .manage-card {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(230, 180, 190, 0.2);
+            padding: 30px;
+        }
+
+        .btn-save {
+            background-color: var(--pink-accent);
+            color: white;
+            border-radius: 50px;
+            padding: 10px 40px;
+            border: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 1px solid #f1f1f1;
+            padding: 12px;
+            background-color: #fafafa;
+        }
+
+        .header-item-card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+            transition: 0.3s;
+        }
+
+        .header-item-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .img-preview {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h3 style="font-weight: 700;"><i class="bi bi-layout-text-window-reverse me-2"></i>Pengaturan Header</h3>
+                        <p class="text-muted small">Atur banner dan info penting yang muncul di bagian atas katalog.</p>
+                    </div>
+                    <a href="/admin-choice" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                        ← Kembali
+                    </a>
+                </div>
+
+                {% with messages = get_flashed_messages() %}
+                  {% if messages %}
+                    {% for message in messages %}
+                      <div class="alert alert-info alert-dismissible fade show rounded-pill mb-4" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                      </div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                <div class="card manage-card mb-5">
+                    <form action="/admin-header" method="POST" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold small">NAMA PLATFORM / JUDUL</label>
+                                <input type="text" name="judul" class="form-control" placeholder="Contoh: Shopee / WhatsApp" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold small">TIPE AKSI</label>
+                                <select name="tipe_aksi" class="form-select" required>
+                                    <option value="link">Buka Link URL</option>
+                                    <option value="teks">Tampilkan Teks (Info Rekening)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold small">UNGGAH GAMBAR/IKON</label>
+                                <input type="file" name="gambar" class="form-control" accept="image/*" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small">ISI KONTEN (URL ATAU NOMOR)</label>
+                            <textarea name="isi_konten" class="form-control" rows="2" placeholder="Masukkan Link URL atau Nomor Rekening/Info di sini..." required></textarea>
+                        </div>
+
+                        <div class="text-end">
+                            <button type="submit" class="btn-save shadow-sm">
+                                <i class="bi bi-plus-circle me-2"></i>Tambahkan Header
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <h5 class="mb-3" style="font-weight: 600;">Header Aktif Saat Ini</h5>
+                <div class="row">
+                    {% for h in headers %}
+                    <div class="col-md-6">
+                        <div class="header-item-card d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <img src="{{ url_for('static', filename='uploads/' + h.gambar) }}" class="img-preview me-3">
+                                <div>
+                                    <h6 class="mb-1 fw-bold">{{ h.judul }}</h6>
+                                    <p class="mb-0 text-muted small text-truncate" style="max-width: 200px;">
+                                        <i class="bi {{ 'bi-link-45deg' if h.tipe_aksi == 'link' else 'bi-chat-left-text' }}"></i> 
+                                        {{ h.isi_konten }}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-1">
+                                <button type="button" 
+                                        class="btn btn-sm btn-outline-primary border-0 btn-edit-header"
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#modalEditHeader"
+                                        data-id="{{ h.id }}"
+                                        data-judul="{{ h.judul }}"
+                                        data-tipe="{{ h.tipe_aksi }}"
+                                        data-konten="{{ h.isi_konten }}">
+                                    <i class="bi bi-pencil-square fs-5"></i>
+                                </button>
+                                
+                                <a href="/hapus-header/{{ h.id }}" class="btn btn-sm btn-outline-danger border-0" onclick="return confirm('Hapus info header ini?')">
+                                    <i class="bi bi-trash3 fs-5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="col-12 text-center py-4 text-muted">
+                        <p>Belum ada header yang diatur.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalEditHeader" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border-radius: 20px; border: none;">
+                <div class="modal-header border-0 p-4 pb-0">
+                    <h5 class="modal-title fw-bold">Edit Info Header</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="formEditHeader" method="POST" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold small">NAMA PLATFORM / JUDUL</label>
+                                <textarea name="judul" id="editJudul" class="form-control" rows="2" required></textarea>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold small">TIPE AKSI</label>
+                                <select name="tipe_aksi" id="editTipe" class="form-select" required>
+                                    <option value="link">Buka Link URL</option>
+                                    <option value="teks">Tampilkan Teks (Info Rekening)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">GANTI GAMBAR (Kosongkan jika tidak ingin ganti)</label>
+                            <input type="file" name="gambar" class="form-control" accept="image/*">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small">ISI KONTEN (URL ATAU NOMOR)</label>
+                            <textarea name="isi_konten" id="editKonten" class="form-control" rows="3" required></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn-save shadow-sm">
+                                <i class="bi bi-check-circle me-2"></i>Simpan Perubahan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Logika JavaScript untuk mengisi data lama ke dalam Modal Edit
+        const editButtons = document.querySelectorAll('.btn-edit-header');
+        const formEdit = document.getElementById('formEditHeader');
+        const inputJudul = document.getElementById('editJudul');
+        const inputTipe = document.getElementById('editTipe');
+        const inputKonten = document.getElementById('editKonten');
+
+        editButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Ambil data dari atribut data-
+                const id = this.getAttribute('data-id');
+                const judul = this.getAttribute('data-judul');
+                const tipe = this.getAttribute('data-tipe');
+                const konten = this.getAttribute('data-konten');
+
+                // Isi data ke dalam form modal
+                inputJudul.value = judul;
+                inputTipe.value = tipe;
+                inputKonten.value = konten;
+
+                // Set action form secara dinamis
+                formEdit.action = '/update-header/' + id;
+            });
+        });
+    </script>
+</body>
+</html>
